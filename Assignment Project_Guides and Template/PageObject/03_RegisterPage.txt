@@ -1,0 +1,116 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+# TODO: Write Documentation e.g. User Registration Test scenario with verification, valid and invalid credentials.
+
+Documentation	Testing the user registration functionality on GitLab. Registration scenario with valid and invalid data.	
+
+# TODO: Write Precondition, Postcondition, Tags
+
+Pre Condition   Open Browser
+Post Condition	Close All Browsers
+Tags            Registration    TS-2-Registration
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+# TODO: Write Registration field variables
+
+LoginUrl= https://gitlab.com/users/sign_up
+
+# Valid registration data
+FirstName= Test
+LastName= User
+UserName= testuser12345
+Email= test.user@example.com
+Password= P@ssw0rd12345!
+
+# Invalid test data
+Invalid_Email= not-an-email
+Invalid_UserName= te
+Invalid_Password= 1234567
+Empty= 
+
+#******************** Test Cases *************************
+
+*** Test Cases ***
+
+# TODO: Write Positive and Negative Test Cases and Test Process steps (Think about possible test cases)
+
+# Positive Tests
+
+Register User With Valid Username And Password
+	Navigate To Registration Page    LoginUrl
+    Input First Name                 FirstName
+    Input Last Name                  LastName
+    Input Username                   UserName
+    Input Email                      Email
+    Input Password                   Password
+    Accept Terms And Conditions
+    Solve Recaptcha                  
+    Submit Registration Form
+    Verify Page Should Contain       Check your email  
+
+# Negative Tests
+
+Register User With Same Username
+
+    Navigate To Registration Page    LoginUrl
+    Input First Name                 FirstName
+    Input Last Name                  LastName
+    Input Username                   UserName          
+    Input Email                      Email
+    Input Password                   Password
+    Accept Terms And Conditions
+    Solve Recaptcha
+    Submit Registration Form
+    Verify That Error message should show    Username has already been taken
+
+
+Register User With Empty Password
+
+    Navigate To Registration Page    LoginUrl
+    Input First Name                 FirstName
+    Input Last Name                  LastName
+    Input Username                   UserName
+    Input Email                      Email
+    Input Password                   Empty
+    Accept Terms And Conditions
+    Solve Recaptcha
+    Submit Registration Form
+    Verify That Error message should show    Must be between 8-128 characters
+
+
+Register User With Invalid Email
+
+    Navigate To Registration Page    LoginUrl
+    Input First Name                 FirstName
+    Input Last Name                  LastName
+    Input Username                   UserName
+    Input Email                      Invalid_Email
+    Input Password                   Password
+    Accept Terms And Conditions
+    Solve Recaptcha
+    Submit Registration Form
+    Verify That Error message should show    Please provide a valid email address.
+
+
+Register User Without Recaptcha
+
+    Navigate To Registration Page    LoginUrl
+    Input First Name                 FirstName
+    Input Last Name                  LastName
+    Input Username                   UserName
+    Input Email                      Email
+    Input Password                   Password
+    Accept Terms And Conditions
+    Skip Recaptcha    # GitLab uses invisible/automatic captcha, no manual action
+    Submit Registration Form
+
+	
+

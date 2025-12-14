@@ -1,0 +1,75 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+Documentation    Issue Test scenario. CRUD Operation: Create, Read, Update, Delete
+
+# TODO: Write Precondition and Postcondition, Tags 
+
+Pre Condition    User is logged in to GitLab and test project "2025-project" already exists.
+Post Condition   Test issue is created / updated / deleted according to test cases, and all browsers are closed.
+Tags             Issue    CRUD    TS-4-Issue
+
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+# TODO: Write Issue creation field variables, Updated name of the issue
+
+IssuesPageUrl=       https://gitlab.com/tselms.olga/2025-project/-/issues
+
+Issue_Title=         First test issue
+Issue_Description=   This is a demo issue created for Robot Framework tests.
+Updated_Issue_Title= First test issue - updated
+Second_Issue_Description= Second test issue with same title
+
+Empty=
+
+
+
+
+#******************** Test Cases *************************
+
+*** Test Cases ***
+
+# Positive Tests
+
+Create Issue
+    Navigate To Issues Page          IssuesPageUrl
+    Click New Issue Button
+    Input Issue Title                Issue_Title
+    Input Issue Description          Issue_Description
+    Assign Issue To Myself
+    Submit Issue Creation Form
+    Verify Issue Is Visible In List  Issue_Title
+
+
+Update Name Of Issue
+    Navigate To Issues Page          IssuesPageUrl
+    Open Issue From List             Issue_Title
+    Click Edit Issue
+    Change Issue Title               Updated_Issue_Title
+    Save Issue Changes
+    Verify Issue Title Updated       Updated_Issue_Title
+
+
+Create Second Issue With Previous Updated Name
+    Navigate To Issues Page          IssuesPageUrl
+    Click New Issue Button
+    Input Issue Title                Updated_Issue_Title
+    Input Issue Description          Second_Issue_Description
+    Assign Issue To Myself
+    Submit Issue Creation Form
+    Verify Issue Is Visible In List  Updated_Issue_Title
+
+
+Delete First Issue
+    Navigate To Issues Page          IssuesPageUrl
+    Open Issue From List             Issue_Title
+    Delete Issue
+    Confirm Issue Deletion
+    Verify Issue Not Visible In List Issue_Title
+

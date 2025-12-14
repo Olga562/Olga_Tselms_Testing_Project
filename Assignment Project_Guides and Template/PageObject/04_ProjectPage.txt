@@ -1,0 +1,98 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+Documentation    Testing GitLab project functionality. CRUD operations: Create, Read, Update and Delete project.
+	
+
+# TODO: Write Precondition, Postcondition, Tags
+
+Pre Condition	 User is registered and logged in to GitLab. Browser is open on Projects dashboard.
+Post Condition	Test personal project is created / updated / deleted according to test cases and all browsers are closed.
+Tags			Project    CRUD    TS-3-Project
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+# TODO: Write Project creation field variables
+
+ProjectsPageUrl=    https://gitlab.com/dashboard/projects
+NewProjectUrl=      https://gitlab.com/projects/new
+
+# Project data
+Project_Name=       2025-project
+Project_Slug=       2025-project
+Updated_Project_Name=   2025-project-updated
+
+Empty=
+
+
+
+#******************** Test Cases *************************
+
+*** Test Cases ***
+
+# Positive Tests
+
+Create Blank Project
+    Navigate To Projects Page           ProjectsPageUrl
+    Click New Project Button
+    Select Create Blank Project
+    Input Project Name                  Project_Name
+    Input Project Slug                  Project_Slug
+    Choose Project Visibility           Private
+    Submit Project Creation Form
+    Verify Project Page Is Open         Project_Name
+
+
+Create Template Project
+    Navigate To Projects Page           ProjectsPageUrl
+    Click New Project Button
+    Select Create From Template
+    Choose Template                     Template_Name
+    Input Project Name                  Template_Project_Name
+    Submit Project Creation Form
+    Verify Project Page Is Open         Template_Project_Name
+
+
+Update Name Of Template Project
+    Open Project Page                   Template_Project_Name
+    Open Project Settings               General
+    Change Project Name                 Updated_Template_Project_Name
+    Save Project Settings
+    Verify Project Name Updated         Updated_Template_Project_Name
+
+
+Delete Template Project
+    Open Project Page                   Updated_Template_Project_Name
+    Open Project Settings               General
+    Open Advanced Settings
+    Delete Project
+    Confirm Project Deletion            Updated_Template_Project_Name
+    Verify Project Is Not In List       Updated_Template_Project_Name
+
+
+Validate Project Creation Success Message
+    Navigate To Projects Page           ProjectsPageUrl
+    Open Project Page                   First_Project_Name
+    Verify Page Should Contain          Project 'First project' was successfully created.
+
+
+# Negative Tests
+
+Create Blank Project With Previous Same Name
+    Navigate To Projects Page           ProjectsPageUrl
+    Click New Project Button
+    Select Create Blank Project
+    Input Project Name                  Project_Name          
+    Input Project Slug                  Project_Slug
+    Choose Project Visibility           Private
+    Submit Project Creation Form
+    Verify That Error message should show    Name has already been taken
+
+
+
